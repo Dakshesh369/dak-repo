@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Basics Demo</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        #box {
+            width: 150px;
+            height: 150px;
+            background-color: steelblue;
+            margin: 20px auto;
+            display: none;
+            /* initially hidden */
+        }
+
+        button {
+            margin: 5px;
+            padding: 10px 15px;
+        }
+    </style>
+</head>
+<script src="script.js"></script>
+
+<body>
+
+    <h1>jQuery Basics</h1>
+
+    <button id="showBtn">Show Box</button>
+    <button id="hideBtn">Hide Box</button>
+    <button id="toggleBtn">Toggle Box</button>
+    <button id="animateBtn">Animate Box</button>
+
+    <div id="box"></div>
+
+    <script>
+        $(document).ready(function () {
+
+            $("#showBtn").click(function () {
+
+                $("#box").text("I am visible now!").css("color", "white").show();
+            });
+
+            $("#hideBtn").click(function () {
+                $("#box").hide();
+            });
+
+            $("#toggleBtn").click(function () {
+                $("#box").toggle();
+            });
+
+
+            $("#animateBtn").click(function () {
+                $("#box").animate({
+                    width: "300px",
+                    height: "300px",
+                    opacity: 0.5
+                }, 1000).animate({
+                    width: "150px",
+                    height: "150px",
+                    opacity: 1
+                }, 1000);
+            });
+        });
+    </script>
+</body>
+
+</html>
